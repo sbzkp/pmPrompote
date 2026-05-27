@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>客户服务报告 | 王先生 · 智绘保单服务</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5F7FB;
+            font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            padding: 32px 24px;
+            color: #1E293B;
+        }
+
+        /* 主容器 – 优雅海报容器 */
+        .report-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 内部内容区 */
+        .report-inner {
+            padding: 28px 32px 40px;
+        }
+
+        /* ========= 顶部标题区 ========= */
+        .hero-header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #EFF3F8;
+            position: relative;
+        }
+        .hero-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #0E1B6A 0%, #1E2F8F 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero-header h1::before {
+            content: "📋";
+            font-size: 30px;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #0E1B6A;
+        }
+        .hero-header .date-badge {
+            margin-top: 10px;
+            font-size: 15px;
+            font-weight: 400;
+            color: #5B6E8C;
+            background: #F1F4F9;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ========= 垂直卡片布局（一行一个，横向铺满） ========= */
+        .vertical-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            border-radius: 24px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 蓝色卡片（现为独立卡片） */
+        .card-blue {
+            background: #E6EFFE;
+            border: 1px solid rgba(14, 27, 106, 0.08);
+        }
+
+        /* 绿色大区（整合今日沟通总结+我的工作表现） */
+        .card-green {
+            background: #E6F7EF;
+            border: 1px solid rgba(0, 163, 101, 0.12);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 24px;
+        }
+        /* 绿色卡片内部的白色子模块 */
+        .sub-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+
+        /* 模块标题 */
+        .module-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid;
+            padding-left: 12px;
+            letter-spacing: -0.2px;
+        }
+        .card-blue .module-title {
+            border-left-color: #0E1B6A;
+            color: #0E1B6A;
+        }
+        .card-green .module-title {
+            border-left-color: #00A365;
+            color: #1E4620;
+        }
+        .orange-module .module-title {
+            border-left-color: #FF7727;
+            color: #B4510C;
+        }
+
+        /* 头像与标签区 */
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .avatar-svg {
+            flex-shrink: 0;
+            background: #F8FAFE;
+            border-radius: 100%;
+            padding: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .customer-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0A2540;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .customer-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .tag {
+            background: rgba(14, 27, 106, 0.12);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #1E2F5A;
+        }
+        .tag-green {
+            background: rgba(0, 163, 101, 0.12);
+            color: #006B42;
+        }
+        /* 信息网格 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 20px;
+            background: rgba(255,255,255,0.6);
+            padding: 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-label {
+            font-weight: 500;
+            color: #2D3A5E;
+            min-width: 52px;
+        }
+        .info-value {
+            color: #1E293B;
+            font-weight: 500;
+        }
+        .insight-box {
+            background: rgba(255,255,240,0.7);
+            border-radius: 20px;
+            padding: 16px;
+        }
+        .insight-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #0E1B6A;
+        }
+
+        /* 沟通重点列表 */
+        .checklist {
+            list-style: none;
+            margin: 16px 0 12px;
+        }
+        .checklist li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #1F2A44;
+        }
+        .checklist li::before {
+            content: "✓";
+            color: #00A365;
+            font-weight: bold;
+            background: #E6F7EF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .stats-mini {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: #F9FDFB;
+            padding: 14px 16px;
+            border-radius: 18px;
+            margin: 16px 0 8px;
+        }
+        .stat-badge {
+            background: white;
+            border-radius: 40px;
+            padding: 4px 14px;
+            font-weight: 500;
+            font-size: 13px;
+            color: #006B42;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 工作表现采纳内容 */
+        .adopt-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0 12px;
+        }
+        .adopt-pill {
+            background: #EFFAF4;
+            padding: 6px 14px;
+            border-radius: 32px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #006B42;
+        }
+        .suggestion {
+            background: #FFF3E0;
+            border-left: 4px solid #FF7727;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #A45100;
+        }
+
+        /* 底部橙色心智模块（独立卡片） */
+        .orange-module {
+            background: #FFF4E6;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #FFE1B9;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+        .orange-module:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 旅程地图 */
+        .journey-map {
+            margin: 24px 0 20px;
+        }
+        .stages {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            gap: 12px;
+        }
+        .stage-node {
+            flex: 1;
+            min-width: 70px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            background: #FFFFFFCC;
+            backdrop-filter: blur(2px);
+            padding: 8px 8px;
+            border-radius: 48px;
+            transition: all 0.2s;
+            color: #6A4E2E;
+            position: relative;
+        }
+        .stage-node.active {
+            background: #FF7727;
+            color: white;
+            box-shadow: 0 6px 14px rgba(255, 119, 39, 0.3);
+            font-weight: 600;
+            transform: scale(1.02);
+        }
+        /* 虚线连接 */
+        .stages {
+            position: relative;
+            display: flex;
+        }
+        .stage-node:not(:last-child)::after {
+            content: "⚬ ⚬ ⚬";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FFB47B;
+            font-size: 12px;
+            letter-spacing: 2px;
+            background: transparent;
+            pointer-events: none;
+        }
+        @media (max-width: 700px) {
+            .stage-node:not(:last-child)::after {
+                content: "···";
+                right: -12px;
+                font-size: 10px;
+            }
+            .stages {
+                gap: 6px;
+            }
+        }
+        .insight-text {
+            background: #FFFFFFC9;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 28px;
+            font-size: 15px;
+            line-height: 1.5;
+            border-left: 6px solid #FF7727;
+            color: #2C2A29;
+        }
+
+        hr {
+            margin: 16px 0;
+            border: none;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* 响应式: 手机单列（已满足垂直布局） */
+        @media (max-width: 780px) {
+            body {
+                padding: 16px;
+            }
+            .report-inner {
+                padding: 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .stages {
+                justify-content: center;
+            }
+            .card, .card-green, .orange-module {
+                padding: 18px;
+            }
+        }
+
+        .soft-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            background-size: contain;
+        }
+        .text-accent {
+            color: #FF7727;
+            font-weight: 600;
+        }
+        .round-bg {
+            background: white;
+            border-radius: 40px;
+            padding: 2px 10px;
+        }
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #8A99B0;
+            margin-top: 32px;
+            border-top: 1px solid #EDF2F7;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="report-inner">
+        <!-- 顶部标题区 -->
+        <div class="hero-header">
+            <h1>王先生 · 服务报告</h1>
+            <div class="date-badge" id="reportDate"></div>
+        </div>
+
+        <!-- 垂直卡片布局：自上而下依次为客户基本信息、今日沟通总结+我的工作表现（整合区块）、客户心智分析 -->
+        <div class="vertical-stack">
+            <!-- 卡片1: 客户基本信息（原左侧蓝色卡片，完整保留文案） -->
+            <div class="card card-blue">
+                <div class="module-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#0E1B6A" fill-opacity="0.8"/>
+                    </svg>
+                    客户基本信息
+                </div>
+                <!-- 头像 + 身份 -->
+                <div class="profile-row">
+                    <div class="avatar-svg">
+                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="28" cy="28" r="26" fill="#D9E6FF" stroke="#0E1B6A" stroke-width="1.2"/>
+                            <circle cx="28" cy="22" r="7" fill="#FFFFFF" stroke="#0E1B6A" stroke-width="1"/>
+                            <path d="M14 42C14 34.8 20.3 30 28 30C35.7 30 42 34.8 42 42" stroke="#0E1B6A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                            <rect x="25" y="38" width="6" height="4" fill="#0E1B6A" rx="1" />
+                        </svg>
+                    </div>
+                    <div class="profile-info">
+                        <div class="customer-name">王先生 <span style="font-size: 14px; font-weight: normal;">(化名)</span></div>
+                        <div class="customer-tags">
+                            <span class="tag">#沉默型买家</span>
+                            <span class="tag">#寿险需求客户</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 基础信息 -->
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">🎂 年龄</span><span class="info-value">30岁</span></div>
+                    <div class="info-item"><span class="info-label">👨 性别</span><span class="info-value">男</span></div>
+                    <div class="info-item"><span class="info-label">💼 职业</span><span class="info-value">普通职员</span></div>
+                    <div class="info-item"><span class="info-label">📱 来源</span><span class="info-value">抖音《终身寿险咨询》视频</span></div>
+                </div>
+
+                <!-- 投保画像 -->
+                <div class="insight-box">
+                    <div class="insight-title">🎯 投保画像</div>
+                    <div class="info-grid" style="margin-bottom: 0; background: transparent; padding: 0;">
+                        <div class="info-item"><span class="info-label">💰 预算</span><span class="info-value">年交5000元</span></div>
+                        <div class="info-item"><span class="info-label">📅 期限</span><span class="info-value">10年交</span></div>
+                        <div class="info-item"><span class="info-label">🎯 需求</span><span class="info-value">保障 + 增值</span></div>
+                        <div class="info-item"><span class="info-label">⏰ 特征</span><span class="info-value">沉默2小时后主动跟进</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片2: 今日沟通总结 + 我的工作表现（作为一个整体绿色卡片，内部保持两个子模块） -->
+            <div class="card-green">
+                <!-- 今日沟通总结（子模块） -->
+                <div class="sub-card">
+                    <div class="module-title" style="border-left-color:#00A365; color:#006B42;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="#00A365" fill-opacity="0.8"/>
+                        </svg>
+                        今日沟通总结
+                    </div>
+                    <div class="stats-mini">
+                        <span>🔄 沟通轮次：<strong>5轮</strong></span>
+                        <span>🤝 加好友天数：<strong>5天</strong></span>
+                        <span>⏱️ 沟通时长：<strong>约35分钟</strong></span>
+                    </div>
+                   
+                    <div style="font-weight: 500; margin: 6px 0 4px;">📌 今日沟通重点</div>
+                    <ul class="checklist">
+                        <li>沉默后主动跟进邀约</li>
+                        <li>电话沟通 + 利益演示图讲解</li>
+                        <li>异议处理：前期现金价值低</li>
+                        <li>异议处理：回本 & 减保/贷款功能</li>
+                        <li>推送投保链接，引导决策</li>
+                    </ul>
+                    <div class="stat-badge" style="display: inline-block; background:#E0F5EA;">✅ 当前阶段：<strong>投保中</strong></div>
+                    <div style="margin-top: 12px; font-size:13px; color:#3B5C49;">💡 客户从犹豫沉默→主动询问，异议消除后快速进入投保流程。</div>
+                </div>
+
+                <!-- 我的工作表现（子模块） -->
+                <div class="sub-card">
+                    <div class="module-title" style="border-left-color:#00A365; color:#006B42;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="#00A365" fill-opacity="0.8"/>
+                        </svg>
+                        我的工作表现
+                    </div>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;">
+                        <span class="round-bg">⚙️ 服务轮次：<strong>5轮</strong></span>
+                        <span class="round-bg">✅ 采纳轮次：<strong>5轮</strong></span>
+                    </div>
+                    <div style="font-size: 14px; font-weight: 500; margin: 4px 0 6px;">📋 采纳内容</div>
+                    <div class="adopt-list">
+                        <span class="adopt-pill">客户跟进策略</span>
+                        <span class="adopt-pill">收益演示方案</span>
+                        <span class="adopt-pill">异议解释逻辑</span>
+                        <span class="adopt-pill">投保流程引导</span>
+                    </div>
+                     <!-- 待办清单 -->
+                    <div class="suggestion">
+                        📌 建议明天上午10点再跟进投保进度，确保顺利成交，完成首单转化。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片3: 客户心智分析 · 用户旅程地图（橙色模块，原底部通栏） -->
+            <div class="orange-module">
+                <div class="module-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="#FF7727" fill-opacity="0.8"/>
+                    </svg>
+                    客户心智分析 · 用户旅程地图
+                </div>
+
+                <!-- 心智地图 SVG连线风格 -->
+                <div class="journey-map">
+                    <div class="stages">
+                        <div class="stage-node">认知</div>
+                        <div class="stage-node">了解</div>
+                        <div class="stage-node active">决策 · 当前</div>
+                        <div class="stage-node">留存</div>
+                        <div class="stage-node">推荐</div>
+                    </div>
+                    <div style="text-align: center; margin-top: 12px; font-size: 12px; color: #B45F2A;">⚡ 虚线路径：持续信任深化 ⚡</div>
+                </div>
+
+                <!-- 心理特征解读 -->
+                <div class="insight-text">
+                    🧠 <strong>心理特征解读</strong><br>
+                    王先生属于典型的<strong class="text-accent">“沉默型意向客户”</strong>，沉默≠拒绝，反而在默默权衡。主动抛出“现金价值低”“回本慢”等异议，其实是购买意愿的强烈信号。<br>
+                    通过利益演示 + 减保贷款功能讲解，高效打消顾虑。当前处于<strong>决策冲刺期</strong>，用数据与功能强化信心，成交转化率极高。建议持续提供确定性信息，加速投保闭环。
+                    <div style="margin-top: 12px; background:#FFE5CE; border-radius: 16px; padding: 8px 12px; font-size:13px;">
+                        📈 情绪曲线：犹豫观望 ➜ 主动提问 ➜ 顾虑消除 ➜ 进入投保
+                    </div>
+                </div>
+                <!-- 心理标签 -->
+                <!-- <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+                    <span style="background:#FFFFFFB3; padding:4px 12px; border-radius:50px;">🔍 高购买意愿</span>
+                    <span style="background:#FFFFFFB3; padding:4px 12px; border-radius:50px;">💡 异议即信号</span>
+                    <span style="background:#FFFFFFB3; padding:4px 12px; border-radius:50px;">⚡ 高效决策型</span>
+                </div> -->
+            </div>
+        </div>
+
+        <footer>
+            🌟 成交转化 Agent 生成
+        </footer>
+    </div>
+</div>
+
+<script>
+    // 动态设置顶部日期 (符合年月日服务报告样式)
+    const dateEl = document.getElementById('reportDate');
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    if (dateEl) {
+        dateEl.innerText = `${year}年${month}月${day}日`;
+    }
+</script>
+</body>
+</html>
